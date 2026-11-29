@@ -687,11 +687,7 @@
 
                 <div class="deliv-note"><b>Доставка оплачується окремо</b> за тарифами Нової пошти — залежить від габаритів, ваги та населеного пункту. Точну суму визначає перевізник під час відправлення.</div>
 
-                <div class="co-label">Спосіб оплати</div>
-                <div class="pay-opts deliv-opts">
-                    <label class="pay-opt on" data-pm="cod"><input type="radio" name="payment_method" value="cod" checked><span class="do-rb"></span><span class="do-txt"><b>Оплата з передоплатою</b><small>Мінімальна передоплата — від 200 грн</small></span></label>
-                    <label class="pay-opt" data-pm="online"><input type="radio" name="payment_method" value="online"><span class="do-rb"></span><span class="do-txt"><b>Оплатити онлайн</b><small>Apple Pay, Google Pay або картка. Оплата на захищеній сторінці.</small></span></label>
-                </div>
+                <input type="hidden" name="payment_method" value="cod">
 
                 <textarea class="field np-field np-comment" name="comment" id="orderComment" placeholder="Коментар до замовлення (за бажанням)"></textarea>
 
@@ -700,7 +696,7 @@
                     <span><b>🔄</b>Гарантія від браку</span>
                     <span><b>🏭</b>Ціна від виробника</span>
                 </div>
-                <button type="submit" class="button">Підтвердити замовлення</button>
+                <button type="submit" class="button">Оформити замовлення</button>
                 <div class="co-reassure" id="coReassure">Менеджер <b>зателефонує для підтвердження</b> перед відправкою.</div>
             </form>
         </div>
@@ -1001,15 +997,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // CRO: CTA + мікрокопі під кнопкою адаптуються під спосіб оплати — клієнт точно
   // знає, що станеться далі (менше невизначеності = менше покинутих форм).
   function syncCta() {
-    var sel = document.querySelector('input[name="payment_method"]:checked');
-    var v = sel ? sel.value : 'cod';
-    var btn = document.querySelector('#order_form button[type="submit"]');
     var note = document.getElementById('coReassure');
-    if (btn) btn.textContent = v === 'online' ? 'Оформити та перейти до оплати'
-                             : 'Підтвердити замовлення';
-    if (note) note.innerHTML = v === 'online'
-        ? 'Перейдете на <b>захищену сторінку WayForPay</b> — Visa / Mastercard / Apple Pay / Google Pay.'
-        : 'Менеджер <b>зателефонує для підтвердження</b> перед відправкою.';
+    if (note) note.innerHTML = 'Менеджер <b>зателефонує для підтвердження</b> перед відправкою.';
   }
   syncCta();
 });
